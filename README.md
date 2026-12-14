@@ -1,10 +1,30 @@
 # Oscillator-Network-Simulation
 
-Networks of coupled SNIPER oscillators with delayed feedback. The integrator is RK4 with Hermite-interpolated delays, written in header-only C++17, with a command-line tool and Python plotting.
+**Synchronisation in networks of coupled SNIPER oscillators with Pyragas delayed feedback: a header-only C++17 delay-differential-equation integrator (RK4 with Hermite-interpolated delays), a CLI and plotting tools.**
 
-![frequency locking](docs/run_eps0.6.png)
+[![CI](https://github.com/fekoester/Oscillator-Network-Simulation/actions/workflows/ci.yml/badge.svg)](https://github.com/fekoester/Oscillator-Network-Simulation/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)
+![header-only](https://img.shields.io/badge/library-header--only-informational.svg)
 
-*50 oscillators with $b_i \in [1.7, 2.3]$, all-to-all coupling with ε = 0.6. After a short transient they lock to a common frequency. Top: order parameter. Bottom: $x_i(t)$.*
+<p align="center">
+  <img src="docs/run_eps0.6.png" width="640" alt="Order parameter rising to 1 and oscillator traces locking to a common frequency">
+</p>
+<p align="center"><em>50 oscillators with b<sub>i</sub> ∈ [1.7, 2.3], all-to-all coupling with ε = 0.6. After a short transient they lock to a common frequency. Top: order parameter. Bottom: x<sub>i</sub>(t).</em></p>
+
+**Highlights**
+- Active-rotator (SNIPER) oscillators that are excitable for |b| < 1 and oscillate for |b| > 1.
+- Diffusive coupling on all-to-all, ring, random or user-supplied graphs, plus Pyragas delayed feedback.
+- Fourth-order accurate delay integration, verified against the analytic period and an RK4 convergence test.
+- Parameter sweeps of the Kuramoto order parameter and frequency spread, e.g. the [locking transition](#synchronisation-experiment) for three topologies.
+
+## Quick start
+
+```bash
+make
+./oscnet --n 50 --b 2 --b-spread 0.3 --topology all --normalize --init circle --eps 0.6 --t 100 --out run.csv
+python tools/plot_run.py run.csv --out run.png
+```
 
 ## Model
 
@@ -109,3 +129,14 @@ The tests cover:
 - synchronisation vs no coupling
 - the legacy right-hand side
 - graph construction and matrix files
+
+## Related projects
+
+- [MMF](https://github.com/fekoester/MMF): the master memory function of delay-based reservoir computers.
+- [FHN_MNIST](https://github.com/fekoester/FHN_MNIST): networks of FitzHugh–Nagumo neurons that learn to classify digits.
+- [MC_calc](https://github.com/fekoester/MC_calc): nonlinear memory capacity of a reservoir from its recorded states.
+- [PPS](https://github.com/fekoester/PPS): the Primordial Particle System, where cell-like structures emerge from one motion law.
+
+## Licence
+
+MIT, see [`LICENSE`](LICENSE).
